@@ -1,4 +1,4 @@
-## 🔗 Links
+## Links
 
 [Official website](https://github.com/clovaai/stargan-v2) | [Paper with Code](https://paperswithcode.com/dataset/afhq) | [Dropbox](https://www.dropbox.com/s/vkzjokiwof5h8w6/afhq_v2.zip?dl=0)
 
