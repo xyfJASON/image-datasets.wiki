@@ -24,7 +24,7 @@ Download CelebA dataset and `delta` files, then generate images with `dataset_to
 
 ### Generate the dataset (recommended)
 
-Download CelebAMask-HQ dataset, then map the filenames back to original id based on `CelebA-HQ-to-CelebA-mapping.txt`. The mapping script is provided at [`scripts/celebahq_map_filenames.py`](../blob/main/scripts/celebahq_map_filenames.py).
+Download [CelebAMask-HQ](https://mmlab.ie.cuhk.edu.hk/projects/CelebA/CelebAMask_HQ.html) dataset, then map the filenames back to original id based on `CelebA-HQ-to-CelebA-mapping.txt`. The mapping script is provided at [`scripts/celebahq_map_filenames.py`](../blob/main/scripts/celebahq_map_filenames.py).
 
 ### File structure
 
