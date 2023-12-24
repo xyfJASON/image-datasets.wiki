@@ -32,12 +32,11 @@ Please organize the dataset in the following file structure:
 
 ```
 root
-└── CelebA-HQ
-    ├── CelebA-HQ-img
-    │   ├── 000004.jpg
-    │   ├── ...
-    │   └── 202591.jpg
-    └── CelebA-HQ-to-CelebA-mapping.txt
+├── CelebA-HQ-img
+│   ├── 000004.jpg
+│   ├── ...
+│   └── 202591.jpg
+└── CelebA-HQ-to-CelebA-mapping.txt
 ```
 
 ### Example
