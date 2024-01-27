@@ -22,7 +22,7 @@ The criteria for deciding whether an image belongs to a class were as follows:
 
 **Resolution**: 32×32
 
-**Labels**：10 classes
+**Labels**: 10 classes
 
 ## Usage
 
@@ -44,6 +44,23 @@ root
     └── test_batch
 ```
 
+### API Reference
+
+```python
+CIFAR10(root: str, img_size: int, split: str = 'train', transform_type: str = 'default', transform: Optional[Callable] = None, target_transform: Optional[Callable] = None, download: bool = False)
+```
+
+- `root`: Root directory of dataset.
+- `img_size`: Target image size.
+- `split`: One of {'train', 'test'}.
+- `transform_type`: One of {'default', 'resize', 'none'}.
+  - 'default': Same as 'resize'.
+  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
+  - 'none': Do nothing.
+- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
+- `target_transform`: A function/transform that takes in the target and transforms it.
+- `download`: If true, downloads the dataset from the internet and puts it in root directory. If dataset is already downloaded, it is not downloaded again.
+
 ### Example
 
 ```python
@@ -54,4 +71,5 @@ train_set = CIFAR10(root=root, img_size=32, split='train', transform_type='none'
 test_set = CIFAR10(root=root, img_size=32, split='test', transform_type='none')
 print(len(train_set))  # 50000
 print(len(test_set))   # 10000
+print(train_set[0])    # (<PIL.Image.Image image mode=RGB size=32x32 at 0x7FC9A7FB7ED0>, 6)
 ```
