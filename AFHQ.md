@@ -41,14 +41,30 @@ root
     └── wild       (contains 483 images)
 ```
 
+### API Reference
+
+```python
+AFHQ(root: str, img_size: int, split: str = 'train', transform_type: str = 'default', transform: Optional[Callable] = None)
+```
+
+- `root`: Root directory of dataset.
+- `img_size`: Target image size.
+- `split`: One of {'train', 'test'}.
+- `transform_type`: One of {'default', 'resize', 'none'}.
+  - 'default': Same as 'resize'.
+  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
+  - 'none': Do nothing.
+- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, `transform_type` will be ignored.
+
 ### Example
 
 ```python
 from image_datasets import AFHQ
 
-root = '~/data/AFHQ/'  # path to your downloaded dataset
+root = '~/data/AFHQ/'  # path to downloaded dataset
 train_set = AFHQ(root=root, img_size=512, split='train', transform_type='none')
 test_set = AFHQ(root=root, img_size=512, split='test', transform_type='none')
 print(len(train_set))  # 14336
 print(len(test_set))   # 1467
+print(train_set[0])    # (<PIL.PngImagePlugin.PngImageFile image mode=RGB size=512x512 at 0x7F5FE8955D10>, 0)
 ```
