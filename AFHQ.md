@@ -1,6 +1,6 @@
 ## Links
 
-[Official website](https://github.com/clovaai/stargan-v2) | [Paper with Code](https://paperswithcode.com/dataset/afhq) | [Dropbox](https://www.dropbox.com/s/vkzjokiwof5h8w6/afhq_v2.zip?dl=0)
+[Official website](https://github.com/clovaai/stargan-v2) | [Papers with Code](https://paperswithcode.com/dataset/afhq) | [Dropbox](https://www.dropbox.com/s/vkzjokiwof5h8w6/afhq_v2.zip?dl=0)
 
 ## Brief introduction
 
@@ -30,16 +30,15 @@ Please organize the downloaded dataset in the following file structure:
 
 ```
 root
-└── AFHQ
-    ├── afhq_v2.zip    (7.0 GB)
-    ├── train          (extracted from afhq_v2.zip)
-    │   ├── cat        (contains 5065 images)
-    │   ├── dog        (contains 4678 images)
-    │   └── wild       (contains 4593 images)
-    └── test           (extracted from afhq_v2.zip)
-        ├── cat        (contains 493 images)
-        ├── dog        (contains 491 images)
-        └── wild       (contains 483 images)
+├── afhq_v2.zip    (7.0 GB)
+├── train          (extracted from afhq_v2.zip)
+│   ├── cat        (contains 5065 images)
+│   ├── dog        (contains 4678 images)
+│   └── wild       (contains 4593 images)
+└── test           (extracted from afhq_v2.zip)
+    ├── cat        (contains 493 images)
+    ├── dog        (contains 491 images)
+    └── wild       (contains 483 images)
 ```
 
 ### Example
