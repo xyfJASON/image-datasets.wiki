@@ -26,6 +26,10 @@ Download CelebA dataset and `delta` files, then generate images with `dataset_to
 
 Download [CelebAMask-HQ](https://mmlab.ie.cuhk.edu.hk/projects/CelebA/CelebAMask_HQ.html) dataset, then map the filenames back to original id based on `CelebA-HQ-to-CelebA-mapping.txt`. The mapping script is provided at [`scripts/celebahq_map_filenames.py`](../blob/main/scripts/celebahq_map_filenames.py).
 
+```shell
+python celebahq_map_filenames.py --root ROOT
+```
+
 ### File structure
 
 Please organize the dataset in the following file structure:
@@ -38,6 +42,21 @@ root
 │   └── 202591.jpg
 └── CelebA-HQ-to-CelebA-mapping.txt
 ```
+
+### API Reference
+
+```python
+CelebAHQ(root: str, img_size: int, split: str = 'train', transform_type: str = 'default', transform: Optional[Callable] = None)
+```
+
+- `root`: Root directory of dataset.
+- `img_size`: Target image size.
+- `split`: One of {'train', 'valid', 'test', 'all'}.
+- `transform_type`: One of {'default', 'resize', 'none'}.
+  - 'default': Same as 'resize'.
+  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
+  - 'none': Do nothing.
+- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
 
 ### Example
 
@@ -53,4 +72,5 @@ print(len(train_set))  # 24183
 print(len(valid_set))  # 2993
 print(len(test_set))   # 2824
 print(len(all_set))    # 30000
+print(train_set[0])    # <PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=1024x1024 at 0x7F6AE3628A90>
 ```
