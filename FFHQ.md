@@ -41,6 +41,21 @@ root
 └── README.txt
 ```
 
+### API Reference
+
+```python
+FFHQ(root: str, img_size: int, split: str = 'train', original_size: int = 1024, transform_type: str = 'default', transform: Optional[Callable] = None)
+```
+
+- `root`: Root directory of dataset.
+- `img_size`: Target image size.
+- `split`: One of {'train', 'test', 'all'}.
+- `transform_type`: One of {'default', 'resize', 'none'}.
+  - 'default': Same as 'resize'.
+  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
+  - 'none': Do nothing.
+- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
+
 ### Example
 
 ```python
@@ -53,4 +68,5 @@ all_set = FFHQ(root=root, img_size=1024, split='all', transform_type='none')
 print(len(train_set))  # 60000
 print(len(test_set))   # 10000
 print(len(all_set))    # 70000
+print(train_set[0])    # <PIL.PngImagePlugin.PngImageFile image mode=RGB size=1024x1024 at 0x7FD1B8BF1A50>
 ```
