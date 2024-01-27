@@ -57,6 +57,21 @@ root
 └── README.txt
 ```
 
+### API Reference
+
+```python
+CelebAMaskHQ(root: str, img_size: int, split: str = 'train', transform_type: str = 'default', transform: Optional[Callable] = None)
+```
+
+- `root`: Root directory of dataset.
+- `img_size`: Target image size.
+- `split`: One of {'train', 'valid', 'test', 'all'}.
+- `transform_type`: One of {'default', 'resize', 'none'}.
+  - 'default': Same as 'resize'.
+  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
+  - 'none': Do nothing.
+- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
+
 ### Example
 
 ```python
@@ -73,7 +88,7 @@ print(len(valid_set))  # 2993
 print(len(test_set))   # 2824
 print(len(all_set))    # 30000
 
-print(train_set[0][0].shape, train_set[0][0].dtype)  # image, (3, 512, 512), torch.float32
-print(train_set[0][1].shape, train_set[0][1].dtype)  # index mask, (512, 512), torch.int64
-print(train_set[0][2].shape, train_set[0][2].dtype)  # color mask, (3, 512, 512), torch.float32
+print(train_set[0][0].shape, train_set[0][0].dtype)  # image: (3, 512, 512), torch.float32
+print(train_set[0][1].shape, train_set[0][1].dtype)  # index mask: (512, 512), torch.int64
+print(train_set[0][2].shape, train_set[0][2].dtype)  # color mask: (3, 512, 512), torch.float32
 ```
