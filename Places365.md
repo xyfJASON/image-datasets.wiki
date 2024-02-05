@@ -56,7 +56,7 @@ The Places365 dataset is a scene recognition dataset. It is composed of 10 milli
 Please organize the downloaded dataset in the following file structure:
 
 ```
-Places365
+root
 ├── categories_places365.txt
 ├── places365_train_standard.txt
 ├── places365_train_challenge.txt
