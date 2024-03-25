@@ -38,7 +38,7 @@ The Places365 dataset is a scene recognition dataset. It is composed of 10 milli
 ## Files
 
 <table>
-<tr><td colspan="3">Content</td><td>Filename</td><td>Size</td><td>MD5</td></tr>
+<tr><th colspan="3">Content</th><th>Filename</th><th>Size</th><th>MD5</th></tr>
 <tr><td rowspan="4">High-res</td><td rowspan="2">Train</td><td>Standard</td><td>train_large_places365standard.tar</td><td>105GB</td><td>67e186b496a84c929568076ed01a8aa1</td></tr>
 <tr><td>Challenge</td><td>train_large_places365challenge.tar</td><td>476GB</td><td>605f18e68e510c82b958664ea134545f</td></tr>
 <tr><td colspan="2">Validation</td><td>val_large.tar</td><td>2.1GB</td><td>9b71c4993ad89d2d8bcbdc4aef38042f</td></tr>
