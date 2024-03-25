@@ -31,11 +31,27 @@ The dataset can be employed as the training and test sets for the following comp
 - 5 landmark locations per image
 - 40 binary attributes annotations
 
+## Files
+
+- Anno
+  - identity_CelebA.txt
+  - list_attr_celeba.txt
+  - list_bbox_celeba.txt
+  - list_landmarks_align_celeba.txt
+  - list_landmarks_celeba.txt
+- Eval
+  - list_eval_partition.txt
+- Img
+  - img_celeba.7z            (In-The-Wild Images)
+  - img_align_celeba_png.7z  (Align&Cropped Images, PNG Format)
+  - img_align_celeba.zip     (Align&Cropped Images, JPG Format)
+- README.txt
+
 ## Usage
 
-### File structure
-
 **Notes**: The authors provide two versions of dataset: aligned and in-the-wild. Following torchvision, this package only supports loading aligned images for now.
+
+### File structure
 
 Please organize the downloaded dataset in the following file structure:
 
@@ -48,7 +64,6 @@ root
     ├── list_eval_partition.txt
     ├── list_landmarks_align_celeba.txt
     ├── list_landmarks_celeba.txt
-    ├── README.txt
     └── img_align_celeba
         ├── 000001.jpg
         ├── ...
@@ -58,15 +73,14 @@ root
 ### API Reference
 
 ```python
-CelebA(root: str, img_size: int, split: str = 'train', target_type: Union[List[str], str] = 'attr', transform_type: str = 'default', transform: Optional[Callable] = None, target_transform: Optional[Callable] = None, download: bool = False)
+CelebA(root: str, img_size: int, split: str = 'train', target_type: Union[List[str], str] = 'attr', transform_type: str = 'stylegan-like', transform: Optional[Callable] = None, target_transform: Optional[Callable] = None, download: bool = False)
 ```
 
 - `root`: Root directory of dataset.
 - `img_size`: Target image size.
 - `split`: One of {'train', 'valid', 'test', 'all'}.
 - `target_type`: One or more of {'attr', 'identity', 'bbox', 'landmarks'}.
-- `transform_type`: One of {'default', 'stylegan-like', 'resize', 'crop140'}.
-  - 'default': Same as 'stylegan-like'.
+- `transform_type`: One of {'stylegan-like', 'resize', 'crop140'}.
   - 'stylegan-like': Crop(121-64,89-64,128,128) → Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1]
   - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
   - 'crop140': CenterCrop((140, 140)) → Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
