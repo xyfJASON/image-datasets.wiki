@@ -16,11 +16,22 @@ Flickr-Faces-HQ (FFHQ) consists of 70,000 high-quality PNG images at 1024×1024 
 
 **Resolution**: 1024×1024
 
+## Files
+
+<table>
+<tr><th>Content</th><th>Filename</th><th>Size</th></tr>
+<tr><td>Metadata</td><td>ffhq-dataset-v2.json</td><td>255 MB</td></tr>
+<tr><td>Aligned and cropped images at 1024×1024</td><td>images1024x1024.zip</td><td>89.1 GB</td></tr>
+<tr><td>Thumbnails at 128×128</td><td>thumbnails128x128.zip</td><td>1.95 GB</td></tr>
+<tr><td>Original images from Flickr</td><td>in-the-wild-images.zip</td><td>955 GB</td></tr>
+<tr><td>Multi-resolution data for StyleGAN and StyleGAN2</td><td>tfrecords.zip</td><td>273 GB</td></tr>
+</table>
+
 ## Usage
 
-### File structure
-
 **Notes**: The authors provide several versions of dataset (see the table [here](https://github.com/NVlabs/ffhq-dataset#overview)), among which `images1024x1024` is the most commonly used one. This package supports `images1024x1024` and `thumbnails128x128` for now.
+
+### File structure
 
 Please organize the downloaded dataset in the following file structure:
 
@@ -42,15 +53,14 @@ root
 ### API Reference
 
 ```python
-FFHQ(root: str, img_size: int, split: str = 'train', version: str = 'images1024x1024', transform_type: str = 'default', transform: Optional[Callable] = None)
+FFHQ(root: str, img_size: int, split: str = 'train', version: str = 'images1024x1024', transform_type: str = 'resize', transform: Optional[Callable] = None)
 ```
 
 - `root`: Root directory of dataset.
 - `img_size`: Target image size.
 - `split`: One of {'train', 'test', 'all'}.
 - `version`: One of {'images1024x1024', 'thumbnails128x128'}.
-- `transform_type`: One of {'default', 'resize', 'none'}.
-  - 'default': Same as 'resize'.
+- `transform_type`: One of {'resize', 'none'}.
   - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
   - 'none': Do nothing.
 - `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
