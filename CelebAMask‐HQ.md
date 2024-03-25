@@ -1,6 +1,6 @@
 ## Links
 
-[Official website](https://mmlab.ie.cuhk.edu.hk/projects/CelebA/CelebAMask_HQ.html) | [Papers with Code](https://paperswithcode.com/dataset/celebamask-hq)
+[Official website](https://mmlab.ie.cuhk.edu.hk/projects/CelebA/CelebAMask_HQ.html) | [Papers with Code](https://paperswithcode.com/dataset/celebamask-hq) | [Google drive](https://drive.google.com/open?id=1badu11NqxGf6qM3PTTooQDJvQbejgbTv) | [Baidu drive](https://pan.baidu.com/s/1wN1E-B1bJ7mE1mrn9loj5g)
 
 ## Brief introduction
 
