@@ -59,7 +59,7 @@ FFHQ(root: str, split: str = 'train', version: str = 'images1024x1024', transfor
 - `root`: Root directory of dataset.
 - `split`: One of {'train', 'test', 'all'}.
 - `version`: One of {'images1024x1024', 'thumbnails128x128'}.
-- `transforms`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
+- `transforms`: A function/transform that takes in an PIL image and returns a transformed version.
 
 ### Example
 
