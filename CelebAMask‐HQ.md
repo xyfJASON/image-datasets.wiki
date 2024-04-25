@@ -60,27 +60,32 @@ root
 ### API Reference
 
 ```python
-CelebAMaskHQ(root: str, img_size: int, split: str = 'train', transform_type: str = 'resize', transform: Optional[Callable] = None)
+CelebAMaskHQ(root: str, split: str = 'train', transforms: Optional[Callable] = None)
 ```
 
 - `root`: Root directory of dataset.
-- `img_size`: Target image size.
 - `split`: One of {'train', 'valid', 'test', 'all'}.
-- `transform_type`: One of {'resize', 'none'}.
-  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
-  - 'none': Do nothing.
-- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
+- `transforms`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
 
 ### Example
 
 ```python
+import torchvision.transforms as T
 from image_datasets import CelebAMaskHQ
+from image_datasets.celebamask_hq import Compose, Resize, ToTensor, Normalize
 
 root = '~/data/CelebAMask-HQ/'  # path to the dataset
-train_set = CelebAMaskHQ(root=root, img_size=512, split='train', transform_type='default')
-valid_set = CelebAMaskHQ(root=root, img_size=512, split='valid', transform_type='default')
-test_set = CelebAMaskHQ(root=root, img_size=512, split='test', transform_type='default')
-all_set = CelebAMaskHQ(root=root, img_size=512, split='all', transform_type='default')
+
+transforms = Compose([
+    Resize((512, 512)),
+    ToTensor(),
+    Normalize(mean=[0.5] * 3, std=[0.5] * 3),
+])
+
+train_set = CelebAMaskHQ(root=root, split='train', transforms=transforms)
+valid_set = CelebAMaskHQ(root=root, split='valid', transforms=transforms)
+test_set = CelebAMaskHQ(root=root, split='test', transforms=transforms)
+all_set = CelebAMaskHQ(root=root, split='all', transforms=transforms)
 
 print(len(train_set))  # 24183
 print(len(valid_set))  # 2993
