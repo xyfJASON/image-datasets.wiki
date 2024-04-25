@@ -23,3 +23,36 @@ The criteria for deciding whether an image belongs to a class were as follows:
 **Resolution**: 32×32
 
 **Labels**: 10 classes
+
+## Usage
+
+### File structure
+
+Please organize the dataset in the following file structure:
+
+```
+root
+├── cifar-10-python.tar.gz   (170.5 MB)
+└── cifar-10-batches-py      (extracted from cifar-10-python.tar.gz)
+    ├── batches.meta
+    ├── data_batch_1
+    ├── data_batch_2
+    ├── data_batch_3
+    ├── data_batch_4
+    ├── data_batch_5
+    ├── readme.html
+    └── test_batch
+```
+
+### Example
+
+```python
+from torchvision.datasets import CIFAR10
+
+root = '~/data/CIFAR-10/'  # path to the dataset
+train_set = CIFAR10(root=root, train=True)
+test_set = CIFAR10(root=root, train=False)
+print(len(train_set))  # 50000
+print(len(test_set))   # 10000
+print(train_set[0])    # (<PIL.Image.Image image mode=RGB size=32x32 at 0x7FC9A7FB7ED0>, 6)
+```
