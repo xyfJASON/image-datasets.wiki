@@ -80,27 +80,22 @@ rm $dir/*.tar
 ### API Reference
 
 ```python
-ImageNet(root: str, img_size: int, split: str = 'train', transform_type: Optional[str] = 'resize-crop', transform: Optional[Callable] = None)
+ImageNet(root: str, split: str = 'train', transforms: Optional[Callable] = None)
 ```
 
 - `root`: Root directory of dataset.
-- `img_size`: Target image size.
 - `split`: One of {'train', 'valid', 'test'}.
-- `transform_type`: One of {'resize-crop', 'resize', 'none', None}.
-  - 'resize-crop': Resize by short side → Crop → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
-  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
-  - 'none' or None: Do nothing.
-- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, `transform_type` will be ignored.
+- `transforms`: A function/transform that takes in an PIL image and returns a transformed version. If provided, `transform_type` will be ignored.
 
 ### Example
 
 ```python
 from image_datasets import ImageNet
 
-root = '~/data/ImageNet/'  # path to downloaded dataset
-train_set = ImageNet(root=root, img_size=256, split='train', transform_type=None)
-valid_set = ImageNet(root=root, img_size=256, split='valid', transform_type=None)
-test_set = ImageNet(root=root, img_size=256, split='test', transform_type=None)
+root = '~/data/ImageNet/ILSVRC2012/Images'  # path to downloaded dataset
+train_set = ImageNet(root=root, split='train')
+valid_set = ImageNet(root=root, split='valid')
+test_set = ImageNet(root=root, split='test')
 print(len(train_set))  # 1281167
 print(len(valid_set))  # 50000
 print(len(test_set))   # 100000
