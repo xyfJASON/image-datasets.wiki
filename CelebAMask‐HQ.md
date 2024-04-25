@@ -46,13 +46,13 @@ root
 ├── CelebAMask-HQ-attribute-anno.txt
 ├── CelebAMask-HQ-mask-anno
 ├── CelebAMask-HQ-mask
-│   ├── 0.jpg
+│   ├── 0.png
 │   ├── ...
-│   └── 29999.jpg
+│   └── 29999.png
 ├── CelebAMask-HQ-mask-color
-│   ├── 0.jpg
+│   ├── 0.png
 │   ├── ...
-│   └── 29999.jpg
+│   └── 29999.png
 ├── CelebAMask-HQ-pose-anno.txt
 └── README.txt
 ```
