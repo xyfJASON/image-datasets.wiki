@@ -41,9 +41,9 @@ root
 ### Example
 
 ```python
-import torchvision.datasets as dset
-train_set = dset.MNIST(root='~/data/MNIST', train=True)
-test_set = dset.MNIST(root='~/data/MNIST', train=False)
+from torchvision.datasets import MNIST
+train_set = MNIST(root='~/data/MNIST', train=True)
+test_set = MNIST(root='~/data/MNIST', train=False)
 print(len(train_set))  # 60000
 print(len(test_set))   # 10000
 ```
