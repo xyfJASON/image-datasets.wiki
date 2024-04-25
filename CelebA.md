@@ -70,38 +70,17 @@ root
         └── 202599.jpg
 ```
 
-### API Reference
-
-```python
-CelebA(root: str, img_size: int, split: str = 'train', target_type: Union[List[str], str] = 'attr', transform_type: str = 'stylegan-like', transform: Optional[Callable] = None, target_transform: Optional[Callable] = None, download: bool = False)
-```
-
-- `root`: Root directory of dataset.
-- `img_size`: Target image size.
-- `split`: One of {'train', 'valid', 'test', 'all'}.
-- `target_type`: One or more of {'attr', 'identity', 'bbox', 'landmarks'}.
-- `transform_type`: One of {'stylegan-like', 'resize', 'crop140'}.
-  - 'stylegan-like': Crop(121-64,89-64,128,128) → Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1]
-  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
-  - 'crop140': CenterCrop((140, 140)) → Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
-  - 'none': Do nothing.
-- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
-- `target_transform`: A function/transform that takes in the target and transforms it.
-- `download`: If true, downloads the dataset from the internet and puts it in root directory. If dataset is already downloaded, it is not downloaded again.
-
 ### Example
 
 ```python
-from image_datasets import CelebA
+from torchvision.datasets import CelebA
 
-root = '~/data/CelebA/'  # path to the dataset
-train_set = CelebA(root=root, img_size=64, split='train', transform_type='none')
-valid_set = CelebA(root=root, img_size=64, split='valid', transform_type='none')
-test_set = CelebA(root=root, img_size=64, split='test', transform_type='none')
-all_set = CelebA(root=root, img_size=64, split='all', transform_type='none')
-print(len(train_set))   # 162770
-print(len(valid_set))   # 19867
-print(len(test_set))    # 19962
-print(len(all_set))     # 202599
-print(train_set[0][0])  # <PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=178x218 at 0x7F1ACD139610>
+train_set = CelebA(root='~/data/CelebA', split='train')
+valid_set = CelebA(root='~/data/CelebA', split='valid')
+test_set = CelebA(root='~/data/CelebA', split='test')
+all_set = CelebA(root='~/data/CelebA', split='all')
+print(len(train_set))  # 162770
+print(len(valid_set))  # 19867
+print(len(test_set))   # 19962
+print(len(all_set))    # 202599
 ```
