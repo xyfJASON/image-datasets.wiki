@@ -91,19 +91,14 @@ root
 ### API Reference
 
 ```python
-Places365(root: str, img_size: int, split: str = 'train', small: bool = False, is_challenge: bool = False, transform_type: Optional[str] = 'resize-crop', transform: Optional[Callable] = None)
+Places365(root: str, split: str = 'train', small: bool = False, is_challenge: bool = False, transforms: Optional[Callable] = None)
 ```
 
 - `root`: Root directory of dataset.
-- `img_size`: Target image size.
 - `split`: One of {'train', 'valid', 'test'}.
 - `small`: if True, use 256x256 version; otherwise, use high-resolution version. Default to False.
 - `is_challenge`: if True, use Places365-Challenge-2016 training split; otherwise, use Places365-Standard. Default to False.
-- `transform_type`: One of {'resize-crop', 'resize', 'none', None}.
-  - 'resize-crop': Resize by short side → Crop → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
-  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
-  - 'none' or None: Do nothing.
-- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, `transform_type` will be ignored.
+- `transforms`: A function/transform that takes in an PIL image and returns a transformed version.
 
 ### Example
 
@@ -111,9 +106,9 @@ Places365(root: str, img_size: int, split: str = 'train', small: bool = False, i
 from image_datasets import Places365
 
 root = '~/data/Places365/'  # path to downloaded dataset
-train_set = Places365(root=root, img_size=512, split='train', small=True, transform_type=None)
-valid_set = Places365(root=root, img_size=512, split='valid', small=True, transform_type=None)
-test_set = Places365(root=root, img_size=512, split='test', small=True, transform_type=None)
+train_set = Places365(root=root, split='train', small=True)
+valid_set = Places365(root=root, split='valid', small=True)
+test_set = Places365(root=root, split='test', small=True)
 print(len(train_set))  # 1803460
 print(len(valid_set))  # 36500
 print(len(test_set))   # 328500
