@@ -53,17 +53,13 @@ root
 ### API Reference
 
 ```python
-FFHQ(root: str, img_size: int, split: str = 'train', version: str = 'images1024x1024', transform_type: str = 'resize', transform: Optional[Callable] = None)
+FFHQ(root: str, split: str = 'train', version: str = 'images1024x1024', transforms: Optional[Callable] = None)
 ```
 
 - `root`: Root directory of dataset.
-- `img_size`: Target image size.
 - `split`: One of {'train', 'test', 'all'}.
 - `version`: One of {'images1024x1024', 'thumbnails128x128'}.
-- `transform_type`: One of {'resize', 'none'}.
-  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
-  - 'none': Do nothing.
-- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
+- `transforms`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
 
 ### Example
 
@@ -71,9 +67,9 @@ FFHQ(root: str, img_size: int, split: str = 'train', version: str = 'images1024x
 from image_datasets import FFHQ
 
 root = '~/data/FFHQ/'  # path to the dataset
-train_set = FFHQ(root=root, img_size=1024, split='train', transform_type='none')
-test_set = FFHQ(root=root, img_size=1024, split='test', transform_type='none')
-all_set = FFHQ(root=root, img_size=1024, split='all', transform_type='none')
+train_set = FFHQ(root=root, split='train')
+test_set = FFHQ(root=root, split='test')
+all_set = FFHQ(root=root, split='all')
 print(len(train_set))  # 60000
 print(len(test_set))   # 10000
 print(len(all_set))    # 70000
