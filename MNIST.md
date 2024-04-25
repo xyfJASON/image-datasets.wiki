@@ -38,31 +38,12 @@ root
         └── train-labels-idx1-ubyte.gz
 ```
 
-### API Reference
-
-```python
-MNIST(root: str, img_size: int, split: str = 'train', transform_type: str = 'resize', transform: Optional[Callable] = None, target_transform: Optional[Callable] = None, download: bool = False)
-```
-
-- `root`: Root directory of dataset.
-- `img_size`: Target image size.
-- `split`: One of {'train', 'test'}.
-- `transform_type`: One of {'resize', 'none'}.
-  - 'resize': Resize → ToTensor → Normalize to [-1,1].
-  - 'none': Do nothing.
-- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
-- `target_transform`: A function/transform that takes in the target and transforms it.
-- `download`: If true, downloads the dataset from the internet and puts it in root directory. If dataset is already downloaded, it is not downloaded again.
-
 ### Example
 
 ```python
-from image_datasets import MNIST
-
-root = '~/data/MNIST/'  # path to the dataset
-train_set = MNIST(root=root, img_size=28, split='train', transform_type='none')
-test_set = MNIST(root=root, img_size=28, split='test', transform_type='none')
+import torchvision.datasets as dset
+train_set = dset.MNIST(root='~/data/MNIST', train=True)
+test_set = dset.MNIST(root='~/data/MNIST', train=False)
 print(len(train_set))  # 60000
 print(len(test_set))   # 10000
-print(train_set[0])    # (<PIL.Image.Image image mode=L size=28x28 at 0x7FC9A7FB7F10>, 5)
 ```
