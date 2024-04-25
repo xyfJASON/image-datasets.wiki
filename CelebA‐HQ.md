@@ -46,16 +46,12 @@ root
 ### API Reference
 
 ```python
-CelebAHQ(root: str, img_size: int, split: str = 'train', transform_type: str = 'resize', transform: Optional[Callable] = None)
+CelebAHQ(root: str, split: str = 'train', transforms: Optional[Callable] = None)
 ```
 
 - `root`: Root directory of dataset.
-- `img_size`: Target image size.
 - `split`: One of {'train', 'valid', 'test', 'all'}.
-- `transform_type`: One of {'resize', 'none'}.
-  - 'resize': Resize → RandomHorizontalFlip → ToTensor → Normalize to [-1,1].
-  - 'none': Do nothing.
-- `transform`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
+- `transforms`: A function/transform that takes in an PIL image and returns a transformed version.
 
 ### Example
 
@@ -63,10 +59,10 @@ CelebAHQ(root: str, img_size: int, split: str = 'train', transform_type: str = '
 from image_datasets import CelebAHQ
 
 root = '~/data/CelebA-HQ/'  # path to the dataset
-train_set = CelebAHQ(root=root, img_size=1024, split='train', transform_type='none')
-valid_set = CelebAHQ(root=root, img_size=1024, split='valid', transform_type='none')
-test_set = CelebAHQ(root=root, img_size=1024, split='test', transform_type='none')
-all_set = CelebAHQ(root=root, img_size=1024, split='all', transform_type='none')
+train_set = CelebAHQ(root=root, split='train')
+valid_set = CelebAHQ(root=root, split='valid')
+test_set = CelebAHQ(root=root, split='test')
+all_set = CelebAHQ(root=root, split='all')
 print(len(train_set))  # 24183
 print(len(valid_set))  # 2993
 print(len(test_set))   # 2824
