@@ -49,7 +49,7 @@ The dataset can be employed as the training and test sets for the following comp
 
 ## Usage
 
-**Notes**: The authors provide two versions of dataset: aligned and in-the-wild. Following torchvision, this package only supports loading aligned images for now.
+**Notes**: The authors provide two versions of dataset: aligned and in-the-wild. `torchvision` only supports loading the aligned version.
 
 ### File structure
 
