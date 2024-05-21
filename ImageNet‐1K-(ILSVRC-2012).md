@@ -34,8 +34,6 @@ The most commonly used ImageNet subset.
 
 ## Usage
 
-**Notes**: This package only supports loading images without any annotations for now.
-
 ### File structure
 
 Please organize the downloaded dataset in the following file structure:
@@ -46,35 +44,29 @@ root
 │   ├── n01440764
 │   ├── ...
 │   └── n15075141
-├── val (or valid)
-│   ├── ILSVRC2012_val_00000001.JPEG
+├── val
+│   ├── n01440764
 │   ├── ...
-│   └── ILSVRC2012_val_00050000.JPEG
+│   └── n15075141
 └── test
     ├── ILSVRC2012_test_00000001.JPEG
     ├── ...
     └── ILSVRC2012_test_00100000.JPEG
 ```
 
-You can use the following commands to extract the files:
+You can use the following script to extract the files:
 
 ```shell
-mkdir train val test
-tar -xvf ILSVRC2012_img_train.tar -C ./train
-tar -xvf ILSVRC2012_img_val.tar -C ./val
-tar -xvf ILSVRC2012_img_test_v10102019.tar -C ./test
-```
+mkdir train && tar -xvf ILSVRC2012_img_train.tar -C ./train
+mkdir val && tar -xvf ILSVRC2012_img_val.tar -C ./val
+tar -xvf ILSVRC2012_img_test_v10102019.tar
 
-After executing these commands, the validation and test images are extracted to `./val` and `./test`. The training images are still compressed into 1000 tar files in `./train`. To further extract the training images, create and run the following shell script:
+cd train
+find . -name "*.tar" | while read NAME ; do mkdir -p "${NAME%.tar}"; tar -xvf "${NAME}" -C "${NAME%.tar}"; rm -f "${NAME}"; done
+cd ..
 
-```shell
-dir=./train
-for x in $dir/*tar; do
-  filename=$(basename $x .tar)
-  mkdir $dir/$filename
-  tar -xvf $x -C $dir/$filename
-done
-rm $dir/*.tar
+cd val
+wget -qO- https://raw.githubusercontent.com/soumith/imagenetloader.torch/master/valprep.sh | bash
 ```
 
 ### API Reference
@@ -99,7 +91,7 @@ test_set = ImageNet(root=root, split='test')
 print(len(train_set))  # 1281167
 print(len(valid_set))  # 50000
 print(len(test_set))   # 100000
-print(train_set[0])    # <PIL.Image.Image image mode=RGB size=250x250 at 0x7F6263A32050>
-print(valid_set[100])  # <PIL.Image.Image image mode=RGB size=750x550 at 0x7F638B0E3CD0>
-print(test_set[1000])  # <PIL.Image.Image image mode=RGB size=500x391 at 0x7F6263A32050>
+print(train_set[0])    # (<PIL.Image.Image image mode=RGB size=250x250 at 0x7F6263A32050>, 0)
+print(valid_set[100])  # (<PIL.Image.Image image mode=RGB size=750x550 at 0x7F638B0E3CD0>, 2)
+print(test_set[1000])  # (<PIL.Image.Image image mode=RGB size=500x391 at 0x7F6263A32050>, None)
 ```
