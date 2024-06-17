@@ -65,7 +65,7 @@ CelebAMaskHQ(root: str, split: str = 'train', transforms: Optional[Callable] = N
 
 - `root`: Root directory of dataset.
 - `split`: One of {'train', 'valid', 'test', 'all'}.
-- `transforms`: A function/transform that takes in an PIL image and returns a transformed version. If provided, transform_type will be ignored.
+- `transforms`: A function/transform that takes in (image, mask, color_mask) and returns a transformed version.
 
 ### Example
 
