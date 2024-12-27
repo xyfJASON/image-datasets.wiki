@@ -1,6 +1,6 @@
 ## Links
 
-[Official website](https://cocodataset.org) | [Papers with Code](https://paperswithcode.com/dataset/coco)
+[Official website](https://cocodataset.org) | [Papers with Code](https://paperswithcode.com/dataset/coco) | [Guide](https://www.v7labs.com/blog/coco-dataset-guide)
 
 ## Brief introduction
 
